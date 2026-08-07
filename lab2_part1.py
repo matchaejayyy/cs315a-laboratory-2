@@ -1,3 +1,4 @@
+#Problem 1
 from typing import Optional, Dict
 from fastapi import FastAPI, Path, Query
 
@@ -29,6 +30,7 @@ async def get_prices(
     return {"prices": filtered_prices}
 
 
+#Problem2
 employee_db: dict[int, str] = {
     1001: "Alice Johnson",
     1002: "Bob Smith",
