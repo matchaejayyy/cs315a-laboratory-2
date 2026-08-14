@@ -47,3 +47,18 @@ async def check(flag: bool = Query(False)):
 # 7. 200 OK
 
 # 8. db.pool(key, None)
+
+#Code Analysis
+from typing import Optional
+from fastapi import FastAPI, Path, Query
+
+app = FastAPI()
+
+
+@app.get("/inventory/{item_id}")
+async def get_inventory_item(
+    item_id: int = Path(..., gt=0),
+    category: Optional[str] = Query("Electronics", max_length=30),
+    discount: Optional[float] = Query(0.0, ge=0.0, le=100.0),
+):
+    return {"item_id": item_id, "category": category, "discount": discount}
